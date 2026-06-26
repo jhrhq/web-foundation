@@ -7,6 +7,7 @@ const api= 'https://api.lyrics.ovh';
 // song lyrics
 
 function getLyrics (artist, title) {
+  
 	let url = `${api}/v1/${artist}/${title}`
     fetch(url)
     .then(res => res.json())
@@ -20,27 +21,45 @@ function getLyrics (artist, title) {
 }
 
 // search by song or artist
+function searchSongs(term) {
+  // 1. Show the spinner
+  search.innerHTML = `
+    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+  Searching...
+  `;
 
-function searchSongs(term){
-    fetch(`${api}/suggest/${term}`)
+  fetch(`${api}/suggest/${term}`)
     .then(res => res.json())
-    .then (showData);
-};
+    .then(data => {
+      showData(data);
+    })
+    .catch(err => {
+      alert("Error fetching songs:", err);
+    })
+    .finally(() => {
+      search.innerHTML = "Search";
+    });
+}
 
 // search result
 
 function showData (data) {
     result.innerHTML = '';
-    result.innerHTML = `<div class="single-result row align-items-center my-3 p-3">
-    <div class="col-md-9"> ${data.data.map(song => `<h3 class="lyrics-name">${song.title}</h3>
-        <p class="author lead">${song.type} by <span>${song.artist.name}</span></p>
-    </div>
-    <div class="col-md-3 text-md-right text-center">
-        <button onclick="getLyrics('${song.artist.name}','${song.title}')" class="btn btn-success">Get Lyrics</button>
-    </div>
-</div>`)};
-    `;
-   
+ result.innerHTML = `
+  <div class="single-result row align-items-center my-3 p-3"> 
+    ${data.data.map(song => `
+      <div class="col-md-9"> 
+        <h3 class="lyrics-name">${song.title}</h3> 
+        <p class="author lead">${song.type} by <span>${song.artist.name}</span></p> 
+      </div> 
+      <div class="col-md-3 text-md-right text-center"> 
+        <button onclick="getLyrics('${song.artist.name.replace(/'/g, "\\'")}', '${song.title.replace(/'/g, "\\'")}')" class="btn btn-success">
+          Get Lyrics
+        </button> 
+      </div>
+    `).join('')}
+  </div>
+`;  
 };
 
 //event listeners
