@@ -2,12 +2,591 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web-foundation</title>
+    <title>Web Foundations Archive | Learning Track Portfolio</title>
+    <style>
+      :root {
+        --bg-dark: #0f172a;
+        --card-bg: rgba(30, 41, 59, 0.7);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --accent: #38bdf8;
+        --tag-js: rgba(245, 158, 11, 0.15);
+        --tag-js-text: #fbbf24;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--bg-dark);
+        background-image: radial-gradient(
+          circle at top right,
+          rgba(56, 189, 248, 0.03),
+          transparent 40%
+        );
+        color: var(--text-main);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        min-height: 100vh;
+        padding: 4rem 2rem;
+        line-height: 1.5;
+      }
+
+      header {
+        max-width: 1200px;
+        margin: 0 auto 4rem auto;
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(to right, #fff, #94a3b8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* 2 to 3 Column Fluid Responsive Grid Matrix */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        outline: none;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition:
+          transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      /* Full-Card Hitbox Hover Micro-Animations */
+      .card-link:hover .card {
+        transform: translateY(-6px);
+        border-color: rgba(56, 189, 248, 0.3);
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+      }
+
+      .screenshot-wrapper {
+        position: relative;
+        background: #1e293b;
+        height: 160px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--card-border);
+      }
+
+      .screenshot-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Resilient Layout Visual Fallbacks */
+      .screenshot-fallback {
+        position: absolute;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-family: monospace;
+        text-align: center;
+        padding: 1rem;
+        z-index: 1;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .badge-container {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .tag.javascript {
+        background: var(--tag-js);
+        color: var(--tag-js-text);
+      }
+
+      .tag.vanilla {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text-muted);
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        transition: color 0.2s;
+      }
+
+      .card-link:hover .card-title {
+        color: var(--accent);
+      }
+
+      .card-description {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        padding-top: 1rem;
+        margin-top: auto;
+      }
+
+      .launch-action {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .launch-action svg {
+        transition: transform 0.2s;
+      }
+
+      .card-link:hover .launch-action svg {
+        transform: translateX(3px);
+      }
+
+      .app-path {
+        color: rgba(255, 255, 255, 0.2);
+        font-family: monospace;
+        max-width: 60%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <header>
+      <h1>Web Foundations Archive</h1>
+      <p>
+        A static layout hub collecting native sandboxes, dynamic DOM scripts,
+        and early frontend development experiments.
+      </p>
+    </header>
+
+    <main class="cards-grid">
+      <!-- 1. Insta Sohor -->
+      <a href="./apps/insta-sohor-bug-fixing/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/insta-sohor.jpg"
+              alt="Insta Sohor"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ insta-sohor.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Bug Fixing</span>
+            </div>
+            <h3 class="card-title">Insta Sohor Feed</h3>
+            <p class="card-description">
+              Instagram-style dynamic layout optimized for tracing state errors,
+              analyzing scoping conflicts, and fixing broken micro-renders.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/insta-sohor__...</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 2. Find Your Phone -->
+      <a href="./apps/find-your-phone/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/find-phone.jpg"
+              alt="Find Your Phone"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ find-phone.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Data Fetch</span>
+            </div>
+            <h3 class="card-title">Phone Locator Hub</h3>
+            <p class="card-description">
+              Asynchronous search index practicing client-side data queries,
+              object filtering strings, and conditional card generation.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/find-your-phone</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 3. Manage Money -->
+      <a href="./apps/mange-money/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/manage-money.jpg"
+              alt="Manage Money"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ manage-money.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Finance Logic</span>
+            </div>
+            <h3 class="card-title">Money Manager</h3>
+            <p class="card-description">
+              Calculators handling numeric floating point logic additions, safe
+              dynamic balance deduction nodes, and error alert inputs.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/mange_money_javascript</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 4. Pin Matcher Shopping Cart -->
+      <a href="./apps/pin-matcher-shopping-cart/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/pin-matcher.jpg"
+              alt="Pin Matcher"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ pin-matcher.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Security Keypad</span>
+            </div>
+            <h3 class="card-title">Pin Matcher Portal</h3>
+            <p class="card-description">
+              Interactive numeric key-pad security layer validating
+              pseudo-random generated strings against form inputs with tracking
+              hooks.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/pin-matcher-...</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 5. Pioneer Bank -->
+      <a href="./apps/pioneer-bank/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/pioneer-bank.jpg"
+              alt="Pioneer Bank"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ pioneer-bank.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Ledger State</span>
+            </div>
+            <h3 class="card-title">Pioneer Banking UI</h3>
+            <p class="card-description">
+              Classic interactive ledger handling deposit, transfer, and
+              withdrawal actions via synchronized live element values.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/pioneer-bank</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 6. OOP Mapty -->
+      <a href="./apps/oop-mapty/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/mapty.jpg"
+              alt="OOP Mapty"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ mapty.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">OOP / Maps</span>
+            </div>
+            <h3 class="card-title">Mapty Fitness Tracker</h3>
+            <p class="card-description">
+              Object-oriented application implementing Leaflet.js map tracking
+              layers, class inheritance patterns, and persistent local storage
+              pools.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/oop_mapty</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 7. Simple Dice Game -->
+      <a href="./apps/simple-dice-game-js/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/dice-game.jpg"
+              alt="Simple Dice Game"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ dice-game.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Game Mechanics</span>
+            </div>
+            <h3 class="card-title">Dice Game Module</h3>
+            <p class="card-description">
+              Two-player loop testing random index calculations, active state
+              modifiers, dynamic classes, and game boundary win states.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/simple-dice-game-js</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 8. Hard Rock Jodik -->
+      <a href="./apps/hard-rock/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/hard-rock.jpg"
+              alt="Hard Rock Jodik"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ hard-rock.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Async/Await</span>
+            </div>
+            <h3 class="card-title">Hard Rock Lyric Finder</h3>
+            <p class="card-description">
+              Asynchronous song search dashboard destructuring JSON payloads to
+              extract track information and stream inline lyric overlays.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/hard-rock-jodik</span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- 9. JavaScript -->
+      <a href="./apps/javascript/index.html" class="card-link">
+        <article class="card">
+          <div class="screenshot-wrapper">
+            <img
+              src="./images/javascript-core.jpg"
+              alt="JavaScript Fundamentals"
+              onerror="this.style.display = 'none'"
+            />
+            <div class="screenshot-fallback">[ javascript-core.jpg ]</div>
+          </div>
+          <div class="card-body">
+            <div class="badge-container">
+              <span class="tag javascript">JavaScript</span>
+              <span class="tag vanilla">Fundamentals</span>
+            </div>
+            <h3 class="card-title">JS Core Playgrounds</h3>
+            <p class="card-description">
+              A pure script environment tracking standard algorithmic control
+              loops, primitive string array functions, and explicit execution
+              maps.
+            </p>
+            <div class="card-footer">
+              <span class="launch-action"
+                >Launch Sandbox
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path d="M5 12l4-4-4-4" /></svg
+              ></span>
+              <span class="app-path">apps/javascript</span>
+            </div>
+          </div>
+        </article>
+      </a>
+    </main>
   </body>
 </html>

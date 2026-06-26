@@ -17,19 +17,19 @@ const isLiked = (id) => {
 
 const addToLiked = (id) => {
   // conditon added to like and dislike
-  if(likedPostsId.includes(id)) {
-   likedPostsId = likedPostsId.filter(number => number !== id);
-  }else {
-    likedPostsId.push(id)
+  if (likedPostsId.includes(id)) {
+    likedPostsId = likedPostsId.filter((number) => number !== id);
+  } else {
+    likedPostsId.push(id);
   }
   showPosts(posts);
 };
 
 const reportPost = (id) => {
-    reportedPostsId.push(id);
+  reportedPostsId.push(id);
 
   const remainingPosts = posts.filter(
-    (post) => !reportedPostsId.includes(post.id)
+    (post) => !reportedPostsId.includes(post.id),
   );
   showPosts(remainingPosts);
 };
@@ -46,7 +46,7 @@ const removeElement = (id) => {
   while (element.firstChild) {
     element.removeChild(element.firstChild);
   }
-}
+};
 
 const switchTab = (id) => {
   if (id === "posts") {
@@ -54,9 +54,8 @@ const switchTab = (id) => {
     document.getElementById("liked").style.display = "none";
     document.getElementById("reported").style.display = "none";
     // removing the element from DOM to stop adding the same item
-    removeElement("reported")
-    removeElement("liked")
-
+    removeElement("reported");
+    removeElement("liked");
   } else if (id === "liked") {
     document.getElementById("liked").style.display = "block";
     document.getElementById("posts").style.display = "none";
@@ -126,7 +125,7 @@ const createPost = (post) => {
                 </div>
 
                 <div class="post__content">${displayContent(
-                  post.description
+                  post.description,
                 )}</div>
 
                 <div class="post__infos">
@@ -146,12 +145,12 @@ const createPost = (post) => {
                     <small>
                           ${post.comments?.map(
                             (
-                              comment
+                              comment,
                             ) => ` <a class="post__name--underline" href="#">${
                               comment.user ? comment.user : " User not found"
                             } </a>
                             ${comment.text ? comment.text : "text not found"}
-                          `
+                          `,
                           )}
                     </small>
                   </div>
@@ -164,12 +163,14 @@ const createPost = (post) => {
 
 const showPosts = (posts) => {
   const productsContainer = document.getElementById("posts");
+
   productsContainer.innerHTML = "";
 
-  // filtered the reported post out from the regular posts 
+  // filtered the reported post out from the regular posts
   const remainingPosts = posts.filter(
-    (post) => !reportedPostsId.includes(post.id)
+    (post) => !reportedPostsId.includes(post.id),
   );
+
   remainingPosts.forEach((post) => {
     const div = createPost(post);
     productsContainer.appendChild(div);
@@ -187,15 +188,25 @@ const displayLikedPosts = () => {
 const displayReportedPosts = () => {
   const reportedPosts = getReportedPosts();
   reportedPosts.forEach((post) => {
-      const div = createPost(post);
-      document.getElementById("reported").appendChild(div);
+    const div = createPost(post);
+    document.getElementById("reported").appendChild(div);
   });
 };
 
-const loadPosts = async () => {
-  let data = await fetch("../data/posts.json");
-  posts = await data.json();
-  showPosts(posts);
+const loadPosts = async () => { 
+  try {
+    // Added quotes around the URL path
+    let data = await fetch("./data/posts.json"); 
+    
+    if (!data.ok) throw new Error(`HTTP error! status: ${data.status}`);
+    
+     posts = await data.json(); 
+    
+    showPosts(posts); 
+  } catch (error) {
+    console.error("Failed to load posts:", error);
+  }
 };
+
 
 loadPosts();
