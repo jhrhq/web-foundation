@@ -1,6 +1,6 @@
 # 🚀 JavaScript Practice Projects
 
-A curated collection of JavaScript assignments and mini projects built while learning DOM manipulation, asynchronous programming, APIs, object-oriented programming, and modern browser features.
+A unified hub of independent vanilla JavaScript applications served via a central index directory. Showcases modern ES6+ features (modules, classes, promises, and async/await) across multiple standalone, framework-free mini-apps and coding challenges.
 
 <table>
 <tr>
