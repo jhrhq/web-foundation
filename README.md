@@ -15,7 +15,7 @@ A social media feed interface built to practice DOM rendering, event handling, d
 
 **🏷️ JavaScript • Bug Fixing**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/insta-sohor-bug-fixing/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/insta-sohor-bug-fixing/
 
 </td>
 
@@ -29,7 +29,7 @@ Search phones from a remote dataset using the Fetch API. Practice asynchronous J
 
 **🏷️ JavaScript • Fetch API**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/find-your-phone/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/find-your-phone/
 
 </td>
 
@@ -47,7 +47,7 @@ A simple expense and balance calculator demonstrating input validation, DOM upda
 
 **🏷️ JavaScript • DOM Manipulation**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/mange-money/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/mange-money/
 
 </td>
 
@@ -61,7 +61,7 @@ Generate and verify secure PIN codes through an interactive keypad interface whi
 
 **🏷️ JavaScript • Interactive UI**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/pin-matcher-shopping-cart/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/pin-matcher-shopping-cart/
 
 </td>
 
@@ -79,7 +79,7 @@ A banking dashboard that simulates deposits, withdrawals, and balance updates us
 
 **🏷️ JavaScript • State Management**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/pioneer-bank/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/pioneer-bank/
 
 </td>
 
@@ -93,7 +93,7 @@ An object-oriented fitness tracker built with Leaflet.js featuring workout loggi
 
 **🏷️ JavaScript • OOP • Leaflet.js**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/oop-mapty/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/oop-mapty/
 
 </td>
 
@@ -111,7 +111,7 @@ A two-player dice game focused on game logic, random number generation, event-dr
 
 **🏷️ JavaScript • Game Logic**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/simple-dice-game-js/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/simple-dice-game-js/
 
 </td>
 
@@ -125,7 +125,7 @@ Search songs and display lyrics using public APIs while practicing asynchronous 
 
 **🏷️ JavaScript • Async/Await • API**
 
-🔗 **Live Demo:** https://your-site.netlify.app/apps/hard-rock/
+🔗 **Live Demo:** https://web-foundation.netlify.app/apps/hard-rock/
 
 </td>
 
